@@ -27,3 +27,10 @@ teams:
       - kitsunehivern
     members:
       - khiempham06
+  de:
+    name: DE
+    description: Data Engineer
+    maintainers:
+      - kitsunehivern
+    members:
+      - NotTHDAnh
