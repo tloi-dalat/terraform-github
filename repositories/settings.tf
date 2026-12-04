@@ -54,7 +54,7 @@ removed {
 }
 
 resource "github_repository_vulnerability_alerts" "this" {
-  for_each = local.repos
+  for_each = { for name, r in local.repos : name => r if !r.archived }
 
   repository = github_repository.this[each.key].name
   enabled    = false
