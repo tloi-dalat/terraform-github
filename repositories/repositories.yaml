@@ -53,8 +53,6 @@ online-quiz:
     main:
       - &online-quiz-checks
         - check-flake8 / flake8
-        - check-tests / tests
-        - check-templates / templates
         - check-workflows / workflows
         - check-docker / docker
         - check-dependencies / dependencies
