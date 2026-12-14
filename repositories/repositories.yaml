@@ -68,13 +68,15 @@ bot:
     sre: maintain
     swe: push
   checks:
-    main: &bot-checks
-      - check-flake8 / flake8
-      - check-tests / tests
-      - check-workflows / workflows
-      - check-docker / docker
-      - check-dependencies / dependencies
-      - check-title / title
+    main:
+      - &bot-checks
+        - check-flake8 / flake8
+        - check-tests / tests
+        - check-workflows / workflows
+        - check-docker / docker
+        - check-dependencies / dependencies
+        - check-title / title
+      - atlas-generator / migration-status
     release:
       - *bot-checks
       - check-source / source
