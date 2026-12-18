@@ -81,6 +81,18 @@ bot:
       - *bot-checks
       - check-source / source
 
+mailer:
+  profile: service
+  teams:
+    sre: maintain
+    swe: push
+  checks:
+    main: &mailer-checks
+      - check-title / title
+    release:
+      - *mailer-checks
+      - check-source / source
+
 landing-page:
   profile: service
   teams:

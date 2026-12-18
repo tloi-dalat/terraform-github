@@ -7,7 +7,7 @@ data "github_app" "bypass" {
 resource "github_repository_ruleset" "main" {
   for_each = local.repos
 
-  repository  = each.key
+  repository  = github_repository.this[each.key].name
   name        = "main"
   target      = "branch"
   enforcement = "active"
@@ -85,7 +85,7 @@ resource "github_repository_ruleset" "main" {
 resource "github_repository_ruleset" "release" {
   for_each = local.service_repos
 
-  repository  = each.key
+  repository  = github_repository.this[each.key].name
   name        = "release"
   target      = "branch"
   enforcement = "active"
@@ -139,7 +139,7 @@ resource "github_repository_ruleset" "release" {
 resource "github_repository_ruleset" "hotfix" {
   for_each = local.service_repos
 
-  repository  = each.key
+  repository  = github_repository.this[each.key].name
   name        = "releases"
   target      = "branch"
   enforcement = "active"
@@ -160,7 +160,7 @@ resource "github_repository_ruleset" "hotfix" {
 resource "github_repository_ruleset" "tags" {
   for_each = local.service_repos
 
-  repository  = each.key
+  repository  = github_repository.this[each.key].name
   name        = "release tags"
   target      = "tag"
   enforcement = "active"
@@ -181,7 +181,7 @@ resource "github_repository_ruleset" "tags" {
 resource "github_repository_ruleset" "merge" {
   for_each = local.merge_repos
 
-  repository  = each.key
+  repository  = github_repository.this[each.key].name
   name        = "merge"
   target      = "branch"
   enforcement = "active"
